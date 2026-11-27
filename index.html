@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мир Чат — мессенджер для Android</title>
+<meta name="description" content="Мир Чат: чаты, звонки, живые баннеры профиля и глобус с погодой. Скачайте приложение для Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--bg:#f2f3fb;--ink:#15172e;--muted:#555a7a;--glass:rgba(255,255,255,.72);--line:rgba(21,23,46,.13);--accent:#4a5bff;--on:#fff;--glow:rgba(74,91,255,.4);--spot:rgba(74,91,255,.16);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d1f;--ink:#eef0ff;--muted:#a3a8cc;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--accent:#8c9bff;--on:#0d0f20;--glow:rgba(120,135,255,.45);--spot:rgba(140,155,255,.2);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d1f;--ink:#eef0ff;--muted:#a3a8cc;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--accent:#8c9bff;--on:#0d0f20;--glow:rgba(120,135,255,.45);--spot:rgba(140,155,255,.2);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#080a1c;z-index:60}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.sec{padding:3.5rem 0}
+h2{margin:0 0 1rem;font:700 clamp(1.6rem,5.4vw,2.5rem)/1.12 Unbounded,Onest,system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+h3{margin:.9rem 0 .3rem;font:600 1.1rem Onest,system-ui,sans-serif}
+.lede{color:var(--muted);font-size:1.1rem;max-width:34rem;margin:0 0 1.5rem}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:0 1.5rem;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:500 1rem Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.primary{background:var(--accent);color:var(--on);border-color:transparent;box-shadow:0 16px 34px -12px var(--glow)}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:glint 4.5s ease-in-out infinite}
+.btn.sm{min-height:2.5rem;padding:0 1.1rem;font-size:.9rem}
+.btn:focus-visible,.mail:focus-visible,input:focus-visible,.brand:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dlic{margin-right:.55rem;animation:nudge 1.6s ease-in-out infinite}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.2rem}
+/* hero */
+.hero{--ink:#f4f5ff;--muted:#b4b9e0;--glass:rgba(255,255,255,.1);--line:rgba(255,255,255,.24);--accent:#8c9bff;--on:#0d0f20;--glow:rgba(120,135,255,.5);position:relative;overflow:hidden;color:var(--ink);min-height:92svh;background:radial-gradient(60rem 36rem at 75% 35%,#252c80 0,#0d1033 55%,#080a1c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9rem;background:linear-gradient(transparent,var(--bg))}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.brand{font:700 1.15rem Unbounded,Onest,system-ui,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.hg{display:grid;gap:1.5rem;align-items:center;padding:1.5rem 0 8rem}
+h1{margin:0 0 1.2rem;font:700 clamp(2.4rem,9.4vw,4.7rem)/1.02 Unbounded,Onest,system-ui,sans-serif;letter-spacing:-.035em;background:linear-gradient(100deg,var(--ink) 38%,#a9b6ff 50%,var(--ink) 62%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite;text-wrap:balance}
+.lead{font-size:1.18rem;color:var(--muted);max-width:32rem;margin:0 0 1.8rem}
+.up{animation:up .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*.14s + .1s)}
+.stage{position:relative;justify-self:center;width:min(88vw,30rem);aspect-ratio:1;transition:transform .25s ease-out}
+.globe{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 46px var(--glow))}
+.globe *{transform-box:fill-box;transform-origin:center}
+.mer ellipse,.mr{vector-effect:non-scaling-stroke}
+.mer ellipse{animation:rot 6s ease-in-out infinite;animation-delay:calc(var(--i)*-1s)}
+.halo{animation:halo 4s ease-in-out infinite}
+.arc{fill:none;stroke:#8ff0ff;stroke-opacity:.6;stroke-width:1.4;stroke-dasharray:3 7;animation:dash 2s linear infinite}
+.ping{fill:none;stroke:#8ff0ff;animation:ping 2.6s ease-out infinite}
+.bub{position:absolute;padding:.6rem .95rem;border-radius:1.2rem;background:rgba(20,24,72,.72);color:#f4f5ff;border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:.92rem;animation:float 6s ease-in-out infinite}
+.b1{left:-2%;top:12%}.b2{right:-3%;top:46%;animation-delay:-2s}.b3{left:6%;bottom:8%;animation-delay:-4s}
+/* phone */
+.duo{display:grid;gap:2.5rem;align-items:center}
+.phone{width:17.5rem;height:34rem;margin:0 auto;padding:.7rem;border-radius:2.7rem;background:linear-gradient(160deg,#2c3277,#0e1030);box-shadow:0 40px 80px -30px var(--glow),inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.screen{height:100%;border-radius:2.05rem;background:#0f1230;overflow:hidden;display:flex;flex-direction:column;color:#eef0ff}
+.bar{display:flex;gap:.65rem;align-items:center;padding:1rem;background:rgba(255,255,255,.07)}
+.bar b{display:block;font-size:.95rem;line-height:1.2}.bar small{font-size:.75rem;color:#9aa3d6}
+.ava{width:2.1rem;height:2.1rem;border-radius:50%;background:conic-gradient(#5b6cff,#35d0e0,#ff8fb1,#5b6cff);animation:spin 6s linear infinite}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;padding:1rem;overflow:hidden}
+.m{max-width:82%;padding:.55rem .85rem;border-radius:1.1rem;font-size:.9rem;line-height:1.35;animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
+.m.in{align-self:flex-start;background:rgba(255,255,255,.11);border-bottom-left-radius:.3rem}
+.m.out{align-self:flex-end;background:#5b6cff;color:#fff;border-bottom-right-radius:.3rem}
+.m.call::before{content:"";display:inline-block;width:.55rem;height:.55rem;margin-right:.5rem;border-radius:50%;background:#4ade80;animation:blip 1.2s infinite}
+.typing{align-self:flex-start;display:flex;gap:.25rem;padding:.7rem .9rem;border-radius:1.1rem;background:rgba(255,255,255,.11)}
+.typing i{width:.4rem;height:.4rem;border-radius:50%;background:#bfc8ff;animation:bounce 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+/* cards + live icons */
+.grid{display:grid;gap:1rem}
+.card{position:relative;overflow:hidden;padding:1.5rem;border-radius:1.6rem;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(14rem circle at var(--mx,50%) var(--my,0%),var(--spot),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}.card>*{position:relative}
+.card p{margin:0;color:var(--muted)}
+.ico{width:3.8rem;height:3.8rem;color:var(--accent);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico *{transform-box:fill-box;transform-origin:center}
+.ico .mr{animation:rot 3s ease-in-out infinite}
+.dt{animation:bounce 1.1s ease-in-out infinite}.wv{animation:wave 1.6s ease-in-out infinite}.ph{animation:shake 2.6s ease-in-out infinite}
+.pl{animation:beat 1.6s ease-in-out infinite}.lk{transform-origin:85% 100%;animation:lock 3.4s ease-in-out infinite}
+.ey{animation:blink 3.4s infinite}.fc{animation:tilt 4s ease-in-out infinite}
+/* marquee */
+.mq{overflow:hidden;padding:.5rem 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:1rem;width:max-content;animation:mq 60s linear infinite}
+.t{flex:none;width:15rem;height:8rem;border-radius:1.4rem;background:radial-gradient(circle at 20% 30%,hsl(var(--h) 85% 58%/.9),transparent 55%),radial-gradient(circle at 80% 75%,hsl(calc(var(--h) + 60) 85% 52%/.8),transparent 55%),#0b0c1c;background-size:170% 170%;animation:drift 7s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.6s)}
+/* download */
+.box{--ink:#eef0ff;--muted:#b4b9e0;--glass:rgba(255,255,255,.1);--line:rgba(255,255,255,.22);--bg:#0d1030;--accent:#8c9bff;--on:#0d0f20;--glow:rgba(120,135,255,.5);position:relative;overflow:hidden;border-radius:2rem;padding:clamp(1.5rem,6vw,4rem);background:#0d1030;color:var(--ink)}
+.box::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#5b6cff,#35d0e0,#9a6bff,#ff8fb1,#5b6cff);filter:blur(70px);opacity:.42;animation:spin 30s linear infinite}
+.box>*{position:relative}
+input{flex:1 1 14rem;min-width:0;min-height:3.1rem;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:rgba(8,10,28,.6);color:var(--ink);font:400 .95rem Onest,system-ui,sans-serif}
+.mail{font-weight:600;color:var(--accent);overflow-wrap:anywhere}
+footer{padding:1rem 0 3rem;color:var(--muted);font-size:.9rem}
+#toast{position:fixed;z-index:70;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,2rem);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:999px;font-size:.95rem;transition:.25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes sheen{to{background-position:100% 0}}
+@keyframes glint{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rot{50%{transform:scaleX(0)}}
+@keyframes halo{50%{transform:scale(1.04);opacity:.45}}
+@keyframes dash{to{stroke-dashoffset:-20}}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(5);opacity:0}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}}
+@keyframes bounce{50%{transform:translateY(-4px);opacity:.55}}
+@keyframes blip{50%{opacity:.25}}
+@keyframes nudge{50%{transform:translateY(3px)}}
+@keyframes wave{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes shake{0%,12%,100%{transform:rotate(0)}3%,9%{transform:rotate(-7deg)}6%{transform:rotate(7deg)}}
+@keyframes beat{50%{transform:scale(1.25)}}
+@keyframes lock{0%,45%,100%{transform:translateY(0) rotate(0)}55%,90%{transform:translateY(-5px) rotate(-14deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes tilt{50%{transform:rotate(6deg)}}
+@keyframes mq{to{transform:translateX(calc(-50% - .5rem))}}
+@keyframes drift{to{background-position:100% 100%}}
+@media (min-width:40rem){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:56rem){.hg{grid-template-columns:1.05fr .95fr}.duo{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="top"><a class="brand" href="#">Мир Чат</a><button class="btn sm" id="shareTop" type="button">Поделиться</button></div>
+  <div class="hg">
+    <div>
+      <div class="up" style="--n:0"><h1>Весь мир — в одном чате</h1></div>
+      <p class="lead up" style="--n:1">Мессенджер для Android: чаты, звонки, живые баннеры профиля и глобус с погодой.</p>
+      <div class="row up" style="--n:2">
+        <a class="btn primary" data-k="apk" href="#" role="button"><svg class="dlic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Скачать для Android</a>
+        <a class="btn" data-k="web" href="#" role="button">Открыть в браузере</a>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <svg class="globe" viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="sea" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#7c8dff"/><stop offset=".5" stop-color="#2b319a"/><stop offset="1" stop-color="#0a0c33"/></radialGradient>
+          <clipPath id="cl"><circle cx="200" cy="200" r="170"/></clipPath>
+        </defs>
+        <circle class="halo" cx="200" cy="200" r="188" fill="none" stroke="#8c9bff" stroke-opacity=".3"/>
+        <circle cx="200" cy="200" r="170" fill="url(#sea)"/>
+        <g clip-path="url(#cl)" fill="none" stroke="#c4ccff" stroke-opacity=".32">
+          <g class="mer"><ellipse cx="200" cy="200" rx="170" ry="170" style="--i:0"/><ellipse cx="200" cy="200" rx="170" ry="170" style="--i:1"/><ellipse cx="200" cy="200" rx="170" ry="170" style="--i:2"/><ellipse cx="200" cy="200" rx="170" ry="170" style="--i:3"/><ellipse cx="200" cy="200" rx="170" ry="170" style="--i:4"/><ellipse cx="200" cy="200" rx="170" ry="170" style="--i:5"/></g>
+          <ellipse cx="200" cy="200" rx="170" ry="40"/><ellipse cx="200" cy="128" rx="150" ry="30"/><ellipse cx="200" cy="272" rx="150" ry="30"/>
+        </g>
+        <ellipse cx="140" cy="112" rx="64" ry="38" fill="#fff" opacity=".13" transform="rotate(-28 140 112)"/>
+        <path class="arc" d="M120 150Q190 70 250 120"/><path class="arc" d="M250 120Q330 160 290 230"/><path class="arc" d="M290 230Q230 310 160 265"/><path class="arc" d="M160 265Q80 220 120 150"/><path class="arc" d="M120 150Q200 175 290 230"/>
+        <g fill="#fff">
+          <circle r="3"><animateMotion dur="3.2s" repeatCount="indefinite" path="M120 150Q190 70 250 120"/></circle>
+          <circle r="3"><animateMotion dur="3.6s" begin="-1s" repeatCount="indefinite" path="M250 120Q330 160 290 230"/></circle>
+          <circle r="3"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite" path="M290 230Q230 310 160 265"/></circle>
+          <circle r="3"><animateMotion dur="3.4s" begin="-.5s" repeatCount="indefinite" path="M160 265Q80 220 120 150"/></circle>
+          <circle cx="120" cy="150" r="4.5"/><circle cx="250" cy="120" r="4.5"/><circle cx="290" cy="230" r="4.5"/><circle cx="160" cy="265" r="4.5"/>
+        </g>
+        <circle class="ping" cx="120" cy="150" r="4.5"/><circle class="ping" cx="250" cy="120" r="4.5" style="animation-delay:.6s"/><circle class="ping" cx="290" cy="230" r="4.5" style="animation-delay:1.2s"/><circle class="ping" cx="160" cy="265" r="4.5" style="animation-delay:1.8s"/>
+      </svg>
+      <div class="bub b1">Ты где?</div><div class="bub b2">Смотрю на карте 🌍</div><div class="bub b3">Звони!</div>
+    </div>
+  </div>
+</div>
+</header>
+
+<main>
+<section class="sec"><div class="wrap duo">
+  <div class="rv"><h2>Пишите, звоните, показывайте</h2><p class="lede">Сообщения, реакции и звонки — в одном окне. Так выглядит обычный разговор в Мир Чате.</p></div>
+  <div class="phone rv" aria-hidden="true"><div class="screen"><div class="bar"><span class="ava"></span><div><b>Мир Чат</b><small>в сети</small></div></div><div class="msgs" id="msgs"></div></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="rv">Что умеет Мир Чат</h2>
+  <div class="grid">
+    <article class="card rv"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12a5 5 0 015-5h22a5 5 0 015 5v14a5 5 0 01-5 5H21l-8 7v-7a5 5 0 01-5-5z"/><circle class="dt" cx="17" cy="19" r="1.7" fill="currentColor"/><circle class="dt" style="animation-delay:.15s" cx="24" cy="19" r="1.7" fill="currentColor"/><circle class="dt" style="animation-delay:.3s" cx="31" cy="19" r="1.7" fill="currentColor"/></svg><h3>Чаты</h3><p>Реакции, закреплённые и избранные сообщения.</p></article>
+    <article class="card rv"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g class="ph"><rect x="15" y="6" width="18" height="36" rx="4"/><path d="M22 36h4"/></g><path class="wv" d="M8 16c-3 4-3 12 0 16"/><path class="wv" style="animation-delay:.5s" d="M40 16c3 4 3 12 0 16"/></svg><h3>Звонки</h3><p>Голосовые и видеозвонки с плавающим окном.</p></article>
+    <article class="card rv"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="5"/><path class="pl" d="M20 18l11 6-11 6z" fill="currentColor"/></svg><h3>Видео-баннеры</h3><p>12 живых баннеров в стиле тёмного фэнтези. Их видят все ваши контакты.</p></article>
+    <article class="card rv"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><ellipse class="mr" cx="24" cy="24" rx="17" ry="17"/><ellipse class="mr" style="animation-delay:-1.5s" cx="24" cy="24" rx="17" ry="17"/><path d="M7 24h34"/></svg><h3>Земля</h3><p>Глобус с погодой и картой вашего города.</p></article>
+    <article class="card rv"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="21" width="26" height="19" rx="5"/><path class="lk" d="M17 21v-5a7 7 0 0114 0v5"/><circle cx="24" cy="30" r="2" fill="currentColor"/></svg><h3>Приватность</h3><p>Исчезающие сообщения, двухшаговая проверка, ключи доступа.</p></article>
+    <article class="card rv"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g class="fc"><circle cx="24" cy="24" r="17"/><ellipse class="ey" cx="18" cy="21" rx="2" ry="2.6" fill="currentColor"/><ellipse class="ey" cx="30" cy="21" rx="2" ry="2.6" fill="currentColor"/><path d="M16 30c4 5 12 5 16 0"/></g></svg><h3>Стикеры и маски</h3><p>Стикеры и маски, которые следят за лицом в видео.</p></article>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap"><h2 class="rv">Баннеры, которые движутся</h2><p class="lede rv">Выберите баннер для профиля — он играет у вас и у всех, кто открывает ваш профиль.</p></div><div class="mq" id="mq" aria-hidden="true"></div></section>
+
+<section class="sec" id="get"><div class="wrap"><div class="box rv">
+  <h2>Скачайте Мир Чат</h2>
+  <p class="lede">Приложение для Android. Отправьте ссылку друзьям — они скачают его на этой странице.</p>
+  <div class="row">
+    <a class="btn primary" data-k="apk" href="#" role="button"><svg class="dlic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Скачать для Android</a>
+    <a class="btn" data-k="web" href="#" role="button">Открыть в браузере</a>
+  </div>
+  <div class="row"><input id="link" type="text" readonly aria-label="Ссылка на Мир Чат"><button class="btn primary" id="shareBtn" type="button">Поделиться</button><button class="btn" id="copyBtn" type="button">Копировать</button></div>
+  <p style="margin:0">Связаться с нами: <a class="mail" href="mailto:mirchatrazradotshic@gmail.com">mirchatrazradotshic@gmail.com</a></p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Мир Чат. Версия приложения 4.59.</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Настройки сайта: вставьте ссылки, когда они появятся.
+const SITE={apk:"",web:"https://claude.ai/artifact/YUaoF8DmHp6CpDQishbByv",url:"https://ssrgei114-dev.github.io/mirchat-site/"}; // apk — файл приложения; web — веб-версия; url — адрес сайта для «Поделиться» (пусто = эта страница)
+const $=id=>document.getElementById(id),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let tt;function say(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)}
+
+document.querySelectorAll("[data-k]").forEach(a=>{const k=a.dataset.k;
+  if(SITE[k]){a.href=SITE[k];a.target="_blank";a.rel="noopener"}
+  else a.addEventListener("click",e=>{e.preventDefault();say(k=="apk"?"Скачивание появится совсем скоро":"Веб-версия появится совсем скоро")})});
+
+const link=SITE.url||location.origin+location.pathname;$("link").value=link;
+async function copy(){try{await navigator.clipboard.writeText(link);say("Ссылка скопирована")}catch(e){$("link").select();try{document.execCommand("copy");say("Ссылка скопирована")}catch(_){say("Выделите ссылку и скопируйте её")}}}
+async function share(){if(navigator.share){try{await navigator.share({title:"Мир Чат",text:"Заходи в Мир Чат!",url:link});return}catch(e){if(e&&e.name==="AbortError")return}}copy()}
+["shareTop","shareBtn"].forEach(i=>$(i).addEventListener("click",share));$("copyBtn").addEventListener("click",copy);
+
+// звёзды
+const cv=$("sky"),cx=cv.getContext("2d");let W,H,S=[];
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;S=Array.from({length:Math.min(150,W*H/8000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,t:Math.random()*6.3,v:Math.random()*.4+.1}))}
+function draw(){cx.clearRect(0,0,W,H);cx.fillStyle="#cfd6ff";for(const s of S){s.t+=.02;s.y-=s.v*.15;if(s.y<0)s.y=H;cx.globalAlpha=.3+.7*Math.abs(Math.sin(s.t));cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()}if(!RM)requestAnimationFrame(draw)}
+size();addEventListener("resize",size);draw();
+if(RM)document.querySelector(".globe").pauseAnimations();
+
+// глобус следует за пальцем/курсором
+const st=$("stage");if(!RM)addEventListener("pointermove",e=>{st.style.transform=`translate(${(e.clientX/innerWidth-.5)*-26}px,${(e.clientY/innerHeight-.5)*-26}px)`});
+
+// чат сам разыгрывает разговор
+const M=[["in","Ты видел баннеры в профиле?"],["out","Да! Выбрал тёмное фэнтези"],["in","Звони, покажу маску 😎"],["out","Звоню!"],["call","Звонок идёт · 00:07"]],box=$("msgs");let n=0;
+function step(){
+  if(n>=M.length){setTimeout(()=>{box.innerHTML="";n=0;step()},3400);return}
+  const [k,t]=M[n++],add=()=>{const d=document.createElement("div");d.className="m "+(k=="out"?"out":k=="call"?"in call":"in");d.textContent=t;box.appendChild(d);setTimeout(step,1100)};
+  if(k=="in"){const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";box.appendChild(ty);setTimeout(()=>{ty.remove();add()},950)}else setTimeout(add,550)}
+step();
+
+// баннеры
+$("mq").innerHTML="<div>"+[0,1].map(()=>Array.from({length:12},(_,i)=>`<span class="t" style="--h:${(i*30+250)%360};--i:${i}"></span>`).join("")).join("")+"</div>";
+
+// подсветка карточек и появление
+document.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)});
+</script>
+</body>
+</html>
